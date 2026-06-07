@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد عمرو الـ 23 - الحدث التاريخي</title>
+    <style>
+        :root {
+            --primary: #ec4899;
+            --secondary: #8b5cf6;
+            --dark-bg: #0b071e;
+            --card-bg: #160e30;
+            --text-color: #f3f4f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top, #2e1065 0%, #0b071e 70%);
+        }
+
+        /* تهيئة القسم الترحيبي */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(22, 14, 48, 0.8);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary), 0 0 20px var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #e5e7eb;
+        }
+
+        /* منطقة اللعبة */
+        #game-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #111;
+            border: 4px solid var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            background-color: #0c081c;
+        }
+
+        /* لوحة التحكم باللمس للهواتف */
+        .controls-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #160e30;
+            padding: 15px;
+            border-top: 2px solid var(--secondary);
+        }
+
+        .d-pad {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-pad {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border: none;
+            color: white;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            touch-action: manipulation;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.92);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .btn-shoot {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+        }
+
+        /* قسم الاحتفال والصورة */
+        .celebration-section {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .celebration-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .celebration-image:hover {
+            transform: scale(1.02);
+        }
+
+        .celebration-title {
+            font-size: 2rem;
+            color: #f472b6;
+            margin-bottom: 15px;
+            text-shadow: 0 0 8px rgba(244, 114, 182, 0.5);
+        }
+
+        .celebration-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #d1d5db;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* تنبيه شاشات الهاتف */
+        .mobile-hint {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #a78bfa;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎉 ميلاد عمرو الـ 23 🎉</h1>
+        <p class="intro-text">
+            اليوم الموافق <strong>7/6/2026</strong> لقد أتممت الـ 23 عاماً. هذا الحدث التاريخي العظيم لا يحدث إلا مرة واحدة في السنة! 🥳 
+            لذلك قررت أن أحتفل معكم بطريقة مبتكرة ومختلفة، عبر هذه اللعبة البسيطة التي قمت بصنعها بنفسي. استمتعوا باللعب وشاركوني فرحة هذا اليوم الرائع!
+        </p>
+    </header>
+
+    <div class="mobile-hint">📱 إذا كنت تستخدم الهاتف، استخدم أزرار التحكم باللمس أسفل الشاشة للعب!</div>
+
+    <div id="game-container">
+        <!-- أبعاد الكانفاس الافتراضية للعبة ثنائية الأبعاد -->
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        
+        <!-- أزرار التحكم المتوافقة مع الموبايل -->
+        <div class="controls-container">
+            <div class="d-pad">
+                <button class="btn" id="btn-left">◀ يسار</button>
+                <button class="btn" id="btn-right">يمين ▶</button>
+            </div>
+            <div class="action-pad">
+                <button class="btn" id="btn-jump">▲ قفز</button>
+                <button class="btn btn-shoot" id="btn-attack">⚔ هجوم</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="celebration-section">
+        <h2 class="celebration-title">صورة الذكرى والاحتفال 📸</h2>
+        <!-- استخدام اسم الصورة المرفوعة -->
+        <img src="ea95d0ee-8c3f-44bd-bd43-ce68aa9d8eb2.jpg" alt="عيد ميلاد عمرو مع الأصدقاء" class="celebration-image">
+        <p class="celebration-desc">
+            هذه الصورة تجمعنا معاً لنخلّد هذه اللحظات السعيدة. شكراً لكل الأصدقاء الذين جعلوا هذا اليوم مميزاً. 
+            عمر الـ 23 هو بداية لمغامرات جديدة وطموحات أكبر، وأنا سعيد جداً بمشاركة هذه التجربة معكم!
+        </p>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة لصاحب العيد ميلاد عمرو © 2026</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // حالة اللعبة العامة
+        let gameState = 'START'; // START, PLAYING, TRANSITION, PLOT_TWIST, REUNION
+        let currentLevel = 1; // 1: عمرو, 2: نافع, 3: علي
+        let score = 0;
+        let killedMonsters = 0;
+        const targetKills = 3;
+
+        // المدخلات
+        const keys = { Left: false, Right: false, Up: false, Attack: false };
+
+        // أزرار الهاتف الذكي
+        function setupMobileControls() {
+            const bindBtn = (id, keyName) => {
+                const el = document.getElementById(id);
+                el.addEventListener('touchstart', (e) => { e.preventDefault(); keys[keyName] = true; });
+                el.addEventListener('touchend', (e) => { e.preventDefault(); keys[keyName] = false; });
+                el.addEventListener('mousedown', () => keys[keyName] = true);
+                el.addEventListener('mouseup', () => keys[keyName] = false);
+            };
+            bindBtn('btn-left', 'Left');
+            bindBtn('btn-right', 'Right');
+            bindBtn('btn-jump', 'Up');
+            
+            // زر الهجوم يحتاج ضغطة منفردة لمنع التكرار اللانهائي بسهولة
+            const attackBtn = document.getElementById('btn-attack');
+            const triggerAttack = (e) => {
+                e.preventDefault();
+                keys.Attack = true;
+                setTimeout(() => { keys.Attack = false; }, 100);
+            };
+            attackBtn.addEventListener('touchstart', triggerAttack);
+            attackBtn.addEventListener('mousedown', triggerAttack);
+        }
+
+        // مستمعي المفاتيح للكمبيوتر
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.Left = true;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.Right = true;
+            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') keys.Up = true;
+            if (e.key === 'f' || e.key === 'F' || e.key === 'x' || e.key === 'X') keys.Attack = true;
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.Left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.Right = false;
+            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') keys.Up = false;
+            if (e.key === 'f' || e.key === 'F' || e.key === 'x' || e.key === 'X') keys.Attack = false;
+        });
+
+        // تعريف الكائنات
+        class Player {
+            constructor() {
+                this.x = 100;
+                this.y = 300;
+                this.width = 40;
+                this.height = 60;
+                this.vx = 0;
+                this.vy = 0;
+                this.speed = 4.5;
+                this.gravity = 0.5;
+                this.jumpForce = -10;
+                this.isGrounded = false;
+                this.hasPower = 'none'; // 'fireball' أو 'katana' لعمرو
+                this.facing = 'right';
+                this.attackCooldown = 0;
+                this.color = '#f97316'; // لون غوكو البرتقالي افتراضياً
+            }
+
+            update() {
+                // الحركة الأفقية
+                if (keys.Left) {
+                    this.vx = -this.speed;
+                    this.facing = 'left';
+                } else if (keys.Right) {
+                    this.vx = this.speed;
+                    this.facing = 'right';
+                } else {
+                    this.vx = 0;
+                }
+
+                // القفز
+                if (keys.Up && this.isGrounded) {
+                    this.vy = this.jumpForce;
+                    this.isGrounded = false;
+                }
+
+                // الجاذبية
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // حدود الأرضية الافتراضية
+                if (this.y + this.height >= 340) {
+                    this.y = 340 - this.height;
+                    this.vy = 0;
+                    this.isGrounded = true;
+                }
+
+                // حدود الشاشة يميناً ويساراً
+                if (this.x < 0) this.x = 0;
+                if (this.x + this.width > canvas.width) this.x = canvas.width - this.width;
+
+                // تخفيض مؤقت الهجوم
+                if (this.attackCooldown > 0) this.attackCooldown--;
+
+                // تنفيذ الهجوم
+                if (keys.Attack && this.attackCooldown === 0) {
+                    this.attack();
+                }
+            }
+
+            attack() {
+                this.attackCooldown = 15;
+                if (currentLevel === 1) {
+                    if (this.hasPower === 'fireball') {
+                        // إطلاق كرة نارية
+                        projectiles.push(new Projectile(this.x + (this.facing === 'right' ? this.width : 0), this.y + this.height/2, this.facing, 'fire'));
+                    } else if (this.hasPower === 'katana') {
+                        // هجوم السيف
+                        projectiles.push(new Projectile(this.x + (this.facing === 'right' ? this.width : -40), this.y + 10, this.facing, 'katana'));
+                    } else {
+                        // هجوم عادي قريب المدى
+                        projectiles.push(new Projectile(this.x + (this.facing === 'right' ? this.width : -20), this.y + 20, this.facing, 'normal'));
+                    }
+                } else {
+                    // نافع وعلي يمتلكان هجمات قريبة قوية تلقائياً
+                    projectiles.push(new Projectile(this.x + (this.facing === 'right' ? this.width : -30), this.y + 10, this.facing, 'slash'));
+                }
+            }
+
+            draw() {
+                ctx.save();
+                
+                // رسم شكل الشخصية بحسب المستوى والاسم المحدد
+                if (currentLevel === 1) {
+                    // عمرو (شبه غوكو: بدلة برتقالية وشعر أسود مدبب)
+                    // الجسد
+                    ctx.fillStyle = '#f97316'; // برتقالي
+                    ctx.fillRect(this.x, this.y + 20, this.width, this.height - 20);
+                    // الحزام الأزرق
+                    ctx.fillStyle = '#2563eb';
+                    ctx.fillRect(this.x, this.y + 35, this.width, 6);
+                    // الرأس والوجه
+                    ctx.fillStyle = '#ffedd5';
+                    ctx.fillRect(this.x + 8, this.y, 24, 20);
+                    // الشعر الكثيف والمدبب لأعلى (ستايل دراجون بول)
+                    ctx.fillStyle = '#000000';
+                    ctx.beginPath();
+                    ctx.moveTo(this.x + 5, this.y);
+                    ctx.lineTo(this.x - 5, this.y - 12);
+                    ctx.lineTo(this.x + 12, this.y - 4);
+                    ctx.lineTo(this.x + 20, this.y - 15);
+                    ctx.lineTo(this.x + 28, this.y - 4);
+                    ctx.lineTo(this.x + 45, this.y - 12);
+                    ctx.lineTo(this.x + 35, this.y);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // عرض السلاح أو القوة النشطة حالياً فوق رأس عمرو
+                    if (this.hasPower !== 'none') {
+                        ctx.fillStyle = '#f43f5e';
+                        ctx.font = 'bold 11px sans-serif';
+                        ctx.fillText(this.hasPower === 'fireball' ? "🔥 نار" : "⚔️ كاتانا", this.x, this.y - 20);
+                    }
+
+                } else if (currentLevel === 2) {
+                    // نافع (لباس أخضر مميز مع طوق رأس أصفر)
+                    ctx.fillStyle = '#10b981'; // أخضر
+                    ctx.fillRect(this.x, this.y + 20, this.width, this.height - 20);
+                    ctx.fillStyle = '#ffedd5';
+                    ctx.fillRect(this.x + 8, this.y, 24, 20);
+                    // عصابة الرأس الصفراء
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillRect(this.x + 8, this.y + 5, 24, 5);
+                    // شعر بني عادي
+                    ctx.fillStyle = '#78350f';
+                    ctx.fillRect(this.x + 10, this.y - 5, 20, 5);
+
+                } else if (currentLevel === 3) {
+                    // علي (لباس أزرق داكن وشعر ناعم)
+                    ctx.fillStyle = '#1e3a8a'; // كحلي
+                    ctx.fillRect(this.x, this.y + 20, this.width, this.height - 20);
+                    ctx.fillStyle = '#ffedd5';
+                    ctx.fillRect(this.x + 8, this.y, 24, 20);
+                    // شعر علي
+                    ctx.fillStyle = '#1f2937';
+                    ctx.fillRect(this.x + 6, this.y - 6, 28, 6);
+                }
+
+                // رسم العينين لتحديد جهة النظر
+                ctx.fillStyle = '#000';
+                if (this.facing === 'right') {
+                    ctx.fillRect(this.x + 24, this.y + 6, 4, 4);
+                } else {
+                    ctx.fillRect(this.x + 12, this.y + 6, 4, 4);
+                }
+
+                ctx.restore();
+            }
+        }
+
+        // الأسلحة والمقذوفات
+        class Projectile {
+            constructor(x, y, dir, type) {
+                this.x = x;
+                this.y = y;
+                this.dir = dir;
+                this.type = type;
+                this.width = type === 'fire' ? 15 : 40;
+                this.height = type === 'fire' ? 15 : 30;
+                this.speed = 8;
+                this.life = type === 'fire' ? 100 : 8; // اختفاء ذاتي سريع لضربات السيف
+            }
+
+            update() {
+                if (this.type === 'fire') {
+                    this.x += (this.dir === 'right' ? this.speed : -this.speed);
+                }
+                this.life--;
+            }
+
+            draw() {
+                ctx.save();
+                if (this.type === 'fire') {
+                    // كرة نارية متوهجة
+                    let gradient = ctx.createRadialGradient(this.x, this.y, 2, this.x, this.y, 10);
+                    gradient.addColorStop(0, '#fff');
+                    gradient.addColorStop(0.3, '#f97316');
+                    gradient.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.type === 'katana') {
+                    // ومضة سيف الكاتانا الفضي
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    if (this.dir === 'right') {
+                        ctx.arc(this.x, this.y, 25, -Math.PI/4, Math.PI/4);
+                    } else {
+                        ctx.arc(this.x, this.y, 25, Math.PI*3/4, Math.PI*5/4);
+                    }
+                    ctx.stroke();
+                } else {
+                    // ضربة عادية بلون أبيض شفاف
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                    ctx.fillRect(this.x, this.y, this.width, this.height);
+                }
+                ctx.restore();
+            }
+        }
+
+        // الوحوش
+        class Monster {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.width = 40;
+                this.height = 40;
+                this.speed = 1.5 + Math.random();
+                this.direction = Math.random() > 0.5 ? 1 : -1;
+                this.color = '#7c3aed'; // وحوش بنفسجية غامضة
+            }
+
+            update() {
+                this.x += this.speed * this.direction;
+                // ارتداد عن الجوانب
+                if (this.x < 150 || this.x + this.width > 750) {
+                    this.direction *= -1;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                // وحش الغابة الغامض
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x + 20, this.y + 20, 18, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // العيون المضيئة الحمراء الشرسة
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(this.x + 12, this.y + 15, 4, 0, Math.PI * 2);
+                ctx.arc(this.x + 28, this.y + 15, 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                // قرون صغيرة للوحش
+                ctx.fillStyle = '#4c1d95';
+                ctx.beginPath();
+                ctx.moveTo(this.x + 8, this.y + 5);
+                ctx.lineTo(this.x + 3, this.y - 5);
+                ctx.lineTo(this.x + 14, this.y + 5);
+                ctx.moveTo(this.x + 32, this.y + 5);
+                ctx.lineTo(this.x + 37, this.y - 5);
+                ctx.lineTo(this.x + 26, this.y + 5);
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+
+        // عناصر القوة والجوائز الملقاة على الأرض
+        class Item {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.width = 25;
+                this.height = 25;
+                this.type = type; // 'fireball' أو 'katana'
+            }
+
+            draw() {
+                ctx.save();
+                if (this.type === 'fireball') {
+                    // أيقونة شعلة نار مذهلة
+                    ctx.fillStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.arc(this.x + 12, this.y + 12, 10, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#fb923c';
+                    ctx.beginPath();
+                    ctx.arc(this.x + 12, this.y + 12, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.type === 'katana') {
+                    // أيقونة سيف الكاتانا
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillRect(this.x + 10, this.y, 4, 25);
+                    ctx.fillStyle = '#b91c1c';
+                    ctx.fillRect(this.x + 6, this.y + 18, 12, 3);
+                }
+                ctx.restore();
+            }
+        }
+
+        // تهيئة الكائنات المساعدة للعبة
+        let player = new Player();
+        let monsters = [];
+        let projectiles = [];
+        let items = [];
+
+        function initLevel(level) {
+            monsters = [];
+            projectiles = [];
+            items = [];
+            killedMonsters = 0;
+            player.x = 80;
+            player.y = 200;
+            
+            if (level === 1) {
+                // مستوى عمرو
+                // توزيع هدايا الطاقة لعمرو لتسهيل اللعب والتشويق
+                items.push(new Item(250, 310, 'fireball'));
+                items.push(new Item(450, 310, 'katana'));
+                // توليد الوحوش
+                monsters.push(new Monster(300, 300));
+                monsters.push(new Monster(500, 300));
+                monsters.push(new Monster(650, 300));
+            } else if (level === 2) {
+                // مستوى نافع
+                monsters.push(new Monster(200, 300));
+                monsters.push(new Monster(350, 300));
+                monsters.push(new Monster(500, 300));
+                monsters.push(new Monster(650, 300));
+            } else if (level === 3) {
+                // مستوى علي
+                monsters.push(new Monster(200, 300));
+                monsters.push(new Monster(400, 300));
+                monsters.push(new Monster(550, 300));
+                monsters.push(new Monster(700, 300));
+            }
+        }
+
+        // رسم خلفية غابة غامضة ومظلمة بأسلوب رسم ناعم
+        function drawForestBackground() {
+            // تدرج لوني يعطي طابع السماء الليلية
+            let gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#02000a');
+            gradient.addColorStop(0.6, '#0f0a21');
+            gradient.addColorStop(1, '#1b1236');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // رسم القمر المنير في الخلفية
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.beginPath();
+            ctx.arc(680, 80, 50, 0, Math.PI * 2);
+            ctx.fill();
+
+            // رسم ظلال الأشجار الغامضة في الخلفية
+            ctx.fillStyle = '#0a0617';
+            // شجرة 1
+            ctx.beginPath();
+            ctx.moveTo(150, 340);
+            ctx.lineTo(180, 180);
+            ctx.lineTo(210, 340);
+            ctx.fill();
+            // شجرة 2
+            ctx.beginPath();
+            ctx.moveTo(500, 340);
+            ctx.lineTo(540, 150);
+            ctx.lineTo(580, 340);
+            ctx.fill();
+
+            // الأرض العشبية الداكنة
+            ctx.fillStyle = '#110b24';
+            ctx.fillRect(0, 340, canvas.width, 60);
+            ctx.fillStyle = '#ec4899'; // لمسة مضيئة بالوردي للأرض
+            ctx.fillRect(0, 340, canvas.width, 4);
+        }
+
+        // فحص التصادمات البسيطة (AABB)
+        function checkCollision(rect1, rect2) {
+            return rect1.x < rect2.x + rect2.width &&
+                   rect1.x + rect1.width > rect2.x &&
+                   rect1.y < rect2.y + rect2.height &&
+                   rect1.y + rect1.height > rect2.y;
+        }
+
+        // إدارة الحوارات والنصوص على الشاشة
+        function drawHUD() {
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 16px sans-serif';
+            ctx.textAlign = 'right';
+            
+            let name = currentLevel === 1 ? "عمرو" : currentLevel === 2 ? "نافع" : "علي";
+            ctx.fillText("البطل الحالي: " + name, canvas.width - 20, 30);
+            ctx.fillText("الوحوش المتبقية: " + monsters.length, canvas.width - 20, 55);
+            
+            ctx.textAlign = 'left';
+            ctx.fillText("المرحلة: " + currentLevel + " / 3", 20, 30);
+        }
+
+        // حلقة اللعبة الرئيسية
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (gameState === 'START') {
+                drawForestBackground();
+                ctx.fillStyle = 'rgba(15, 10, 33, 0.85)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 24px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText("مرحباً بكم في لعبة مغامرة الأصدقاء التاريخية!", canvas.width / 2, 120);
+                
+                ctx.font = '16px sans-serif';
+                ctx.fillStyle = '#d1d5db';
+                ctx.fillText("ساعد عمرو وأصدقائه في التغلب على عقبات الغابة الغامضة.", canvas.width / 2, 170);
+                ctx.fillText("استخدم مفاتيح الأسهم للتحرك والقفز، ومفتاح (F / X) للهجوم والدفاع.", canvas.width / 2, 200);
+
+                ctx.fillStyle = '#ec4899';
+                ctx.font = 'bold 20px sans-serif';
+                ctx.fillText("اضغط على أي زر حركة أو اضغط هنا لبدء المرحلة الأولى مع عمرو!", canvas.width / 2, 280);
+
+                if (keys.Left || keys.Right || keys.Up || keys.Attack) {
+                    gameState = 'PLAYING';
+                    currentLevel = 1;
+                    initLevel(1);
+                }
+
+            } else if (gameState === 'PLAYING') {
+                drawForestBackground();
+
+                // تحديث اللاعب
+                player.update();
+                player.draw();
+
+                // تحديث وفحص تصادم الجوائز الملقاة على الأرض (فقط لعمرو)
+                for (let i = items.length - 1; i >= 0; i--) {
+                    items[i].draw();
+                    if (checkCollision(player, items[i])) {
+                        player.hasPower = items[i].type;
+                        items.splice(i, 1);
+                    }
+                }
+
+                // تحديث وفحص المقذوفات والضربات
+                for (let i = projectiles.length - 1; i >= 0; i--) {
+                    projectiles[i].update();
+                    projectiles[i].draw();
+
+                    // التخلص من الهجوم بعد انتهاء طاقته
+                    if (projectiles[i].life <= 0) {
+                        projectiles.splice(i, 1);
+                        continue;
+                    }
+                }
+
+                // تحديث ورسم وحوش الغابة وفحص التصادمات
+                for (let mIdx = monsters.length - 1; mIdx >= 0; mIdx--) {
+                    let m = monsters[mIdx];
+                    m.update();
+                    m.draw();
+
+                    // تصادم هجوم اللاعب مع الوحش
+                    for (let pIdx = projectiles.length - 1; pIdx >= 0; pIdx--) {
+                        let p = projectiles[pIdx];
+                        if (checkCollision(p, m)) {
+                            // القضاء على الوحش
+                            monsters.splice(mIdx, 1);
+                            projectiles.splice(pIdx, 1);
+                            killedMonsters++;
+                            break; 
+                        }
+                    }
+
+                    // لمس الوحش للاعب مباشرة يعيد تعيين المرحلة دون خسارة لتجربة لعب سلسة
+                    if (monsters[mIdx] && checkCollision(player, m)) {
+                        initLevel(currentLevel);
+                        break;
+                    }
+                }
+
+                drawHUD();
+
+                // شرط الانتقال عند هزيمة كافة وحوش المرحلة الحالية
+                if (monsters.length === 0) {
+                    if (currentLevel === 1) {
+                        gameState = 'TRANSITION';
+                    } else if (currentLevel === 2) {
+                        gameState = 'TRANSITION';
+                    } else if (currentLevel === 3) {
+                        gameState = 'PLOT_TWIST';
+                    }
+                }
+
+            } else if (gameState === 'TRANSITION') {
+                drawForestBackground();
+                ctx.fillStyle = 'rgba(15, 10, 33, 0.9)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 22px sans-serif';
+                ctx.textAlign = 'center';
+
+                if (currentLevel === 1) {
+                    ctx.fillText("كفو يا عمرو! لقد طهّرت الجزء الأول من الغابة بنجاح! 🌟", canvas.width / 2, 140);
+                    ctx.font = '16px sans-serif';
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.fillText("الآن يدخل صديقك الصدوق (نافع) لإتمام المرحلة الثانية واستكشاف الأعماق...", canvas.width / 2, 190);
+                    ctx.fillStyle = '#8b5cf6';
+                    ctx.fillText("اضغط على أي زر تحكم لمواصلة اللعب مع نافع!", canvas.width / 2, 270);
+
+                    if (keys.Left || keys.Right || keys.Up || keys.Attack) {
+                        currentLevel = 2;
+                        player.color = '#10b981'; // تحول للون نافع الأخضر
+                        player.hasPower = 'none';
+                        gameState = 'PLAYING';
+                        initLevel(2);
+                    }
+                } else if (currentLevel === 2) {
+                    ctx.fillText("مجهود رائع من نافع! لقد تغلّب على وحوش السحر المظلم! ⚔️", canvas.width / 2, 140);
+                    ctx.font = '16px sans-serif';
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.fillText("الآن حان الدور على رفيق الدرب (علي) للدخول في المعركة الحاسمة والأخيرة...", canvas.width / 2, 190);
+                    ctx.fillStyle = '#8b5cf6';
+                    ctx.fillText("اضغط على أي زر تحكم لمواصلة اللعب مع علي!", canvas.width / 2, 270);
+
+                    if (keys.Left || keys.Right || keys.Up || keys.Attack) {
+                        currentLevel = 3;
+                        player.color = '#1e3a8a'; // تحول للون علي الأزرق
+                        player.hasPower = 'none';
+                        gameState = 'PLAYING';
+                        initLevel(3);
+                    }
+                }
+
+            } else if (gameState === 'PLOT_TWIST') {
+                // مشهد الحبكة الدرامية الحزينة لعلي
+                drawForestBackground();
+                ctx.fillStyle = 'rgba(10, 5, 20, 0.95)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#f87171';
+                ctx.font = 'bold 22px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText("لكن حدث ما لم يكن في الحسبان... 💔", canvas.width / 2, 120);
+
+                ctx.font = '17px sans-serif';
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillText("في اللحظة التي انتصر فيها علي في معركته الأخيرة وضد أعتى الوحوش،", canvas.width / 2, 170);
+                ctx.fillText("وصلته رسالة عاجلة وصادمة تحمل النبأ الأليم والمفاجئ:", canvas.width / 2, 200);
+                
+                ctx.font = 'italic bold 20px sans-serif';
+                ctx.fillStyle = '#ef4444';
+                ctx.fillText("\"أبوه قد فارق الحياة وتوفي مضحياً من أجله...\"", canvas.width / 2, 250);
+
+                ctx.font = '15px sans-serif';
+                ctx.fillStyle = '#a78bfa';
+                ctx.fillText("اضغط على أي زر للمساندة والوقوف معه والتجمع في النهاية الدافئة...", canvas.width / 2, 310);
+
+                if (keys.Left || keys.Right || keys.Up || keys.Attack) {
+                    gameState = 'REUNION';
+                }
+
+            } else if (gameState === 'REUNION') {
+                // مشهد النهاية السعيدة والدافئة وتجمع الأصدقاء الثلاثة لدعم بعضهم البعض
+                drawForestBackground();
+                
+                // رسم الأصدقاء الثلاثة متجاورين لدعم علي
+                // عمرو (يمين)
+                ctx.fillStyle = '#f97316';
+                ctx.fillRect(canvas.width / 2 + 50, 240, 40, 60);
+                ctx.fillStyle = '#ffedd5';
+                ctx.fillRect(canvas.width / 2 + 58, 220, 24, 20);
+                ctx.fillStyle = '#000000'; // شعر غوكو لعمرو
+                ctx.fillRect(canvas.width / 2 + 56, 215, 28, 6);
+
+                // علي (في المنتصف مطأطأ الرأس حزيناً)
+                ctx.fillStyle = '#1e3a8a';
+                ctx.fillRect(canvas.width / 2 - 20, 250, 40, 50); // أقصر قليلا كرمز للحزن والانكسار
+                ctx.fillStyle = '#ffedd5';
+                ctx.fillRect(canvas.width / 2 - 12, 230, 24, 20);
+                ctx.fillStyle = '#1f2937';
+                ctx.fillRect(canvas.width / 2 - 14, 224, 28, 6);
+
+                // نافع (يسار يضع يده على كتف علي للمواساة)
+                ctx.fillStyle = '#10b981';
+                ctx.fillRect(canvas.width / 2 - 90, 240, 40, 60);
+                ctx.fillStyle = '#ffedd5';
+                ctx.fillRect(canvas.width / 2 - 82, 220, 24, 20);
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(canvas.width / 2 - 84, 214, 28, 6);
+
+                // رسم أرضية دافئة
+                ctx.fillStyle = '#110b24';
+                ctx.fillRect(0, 300, canvas.width, 100);
+
+                // نصوص تجمع الأصدقاء والمواساة المؤثرة
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 22px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText("رغم المصاب الجلل والشدائد الصعبة، الأصدقاء الأوفياء لا يفترقون أبداً!", canvas.width / 2, 80);
+                
+                ctx.font = '16px sans-serif';
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillText("جاء عمرو ونافع على الفور ليواسوا علي في حزنه الشديد ويسندوه.", canvas.width / 2, 130);
+                ctx.fillText("فالصداقة الحقيقية تظهر في الشدة وتجمع شمل القلوب دائماً وأبداً.", canvas.width / 2, 160);
+
+                ctx.fillStyle = '#ec4899';
+                ctx.font = 'bold 18px sans-serif';
+                ctx.fillText("شاهد صورتنا الجميلة والاحتفالية أسفل اللعبة واستمتع بميلادي الـ 23 معي! 🎉🎈", canvas.width / 2, 350);
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // بدء تشغيل اللعبة وأزرار الهواتف الذكية بشكل مباشر
+        setupMobileControls();
+        requestAnimationFrame(gameLoop);
+
+        // تعديل حجم الكانفاس ليكون متناسباً تلقائياً
+        function resizeCanvas() {
+            const container = document.getElementById('game-container');
+            const width = container.clientWidth;
+            // الحفاظ على النسبة الثابتة 2:1 لضمان جودة الرؤية
+            canvas.style.width = width + 'px';
+            canvas.style.height = (width / 2) + 'px';
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // الضغط على الكانفاس لتخطي الشاشات الترحيبية بسهولة
+        canvas.addEventListener('click', () => {
+            if (gameState === 'START') {
+                gameState = 'PLAYING';
+                currentLevel = 1;
+                initLevel(1);
+            } else if (gameState === 'PLOT_TWIST') {
+                gameState = 'REUNION';
+            }
+        });
+    </script>
+</body>
+</html>
